@@ -1,6 +1,18 @@
-/* Shared server-side validation for both /api/validate-step and /api/apply */
+/* Shared server-side validation for /api/validate-step and /api/apply — Rwanda (RWF) */
 
 const MONTHS_DAYS = (y, m) => new Date(y, m, 0).getDate();
+
+const LIMITS = {
+  minAmount: 35800,
+  maxAmount: 3576300,
+  minIncome: 35800,
+  minAge: 18,
+  validTerms: [1, 3, 6, 12, 24],
+  validEmployments: [
+    'Employed full-time', 'Employed part-time', 'Self-employed',
+    'Business owner', 'Student', 'Other'
+  ]
+};
 
 function today(){
   const t = new Date();
@@ -10,11 +22,11 @@ function today(){
 export function validateLoan(data){
   const errors = {};
   const amount = Number(data.amount);
-  if (!Number.isFinite(amount) || amount < 104500 || amount > 10454200){
-    errors.amount = 'Enter an amount between UGX 104,500 and UGX 10,454,200.';
+  if (!Number.isFinite(amount) || amount < LIMITS.minAmount || amount > LIMITS.maxAmount){
+    errors.amount = 'Enter an amount between RWF 35,800 and RWF 3,576,300.';
   }
   const term = Number(data.term);
-  if (![1,3,6,12,24].includes(term)){
+  if (!LIMITS.validTerms.includes(term)){
     errors.term = 'Choose a valid repayment period.';
   }
   if (!data.purpose || typeof data.purpose !== 'string' || !data.purpose.trim()){
@@ -33,14 +45,17 @@ export function validatePersonal(data){
     errors.dobDay = 'Enter your date of birth.';
   } else {
     const valid = day >= 1 && day <= MONTHS_DAYS(year, month);
-    if (!valid){ errors.dobDay = 'Enter a valid date of birth.'; }
-    else {
+    if (!valid){
+      errors.dobDay = 'Enter a valid date of birth.';
+    } else {
       const dob = new Date(year, month - 1, day);
       const t = today();
       let age = t.y - dob.getFullYear();
       const m = (t.m - 1) - dob.getMonth();
       if (m < 0 || (m === 0 && t.d < dob.getDate())) age--;
-      if (age < 18){ errors.dobYear = 'You must be 18 or older to apply.'; }
+      if (age < LIMITS.minAge){
+        errors.dobYear = 'You must be 18 or older to apply.';
+      }
     }
   }
   if (!data.city || data.city.trim().length < 2){
@@ -48,10 +63,12 @@ export function validatePersonal(data){
   }
   const p = String(data.phone || '');
   const okPhone =
-    /^07\d{8}$/.test(p) ||
-    /^\+256\d{9}$/.test(p) ||
-    /^256\d{9}$/.test(p);
-  if (!okPhone){ errors.phone = 'Enter a valid Ugandan number: 077… or +256 77…'; }
+    /^07[2389]\d{7}$/.test(p) ||     // 078…, 079…, 072…, 073…
+    /^\+250[78]\d{8}$/.test(p) ||     // +250 78… / +250 79…
+    /^250[78]\d{8}$/.test(p);          // 250 78… / 250 79…
+  if (!okPhone){
+    errors.phone = 'Enter a valid Rwandan number: 078… or +250 78…';
+  }
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
     errors.email = 'Enter a valid email address.';
   }
@@ -60,13 +77,12 @@ export function validatePersonal(data){
 
 export function validateIncome(data){
   const errors = {};
-  const allowed = ['Employed full-time','Employed part-time','Self-employed','Business owner','Student','Other'];
-  if (!allowed.includes(data.employment)){
+  if (!LIMITS.validEmployments.includes(data.employment)){
     errors.employment = 'Select your employment status.';
   }
   const inc = Number(data.income);
-  if (!Number.isFinite(inc) || inc < 104500){
-    errors.income = 'Enter your monthly income (at least UGX 104,500).';
+  if (!Number.isFinite(inc) || inc < LIMITS.minIncome){
+    errors.income = 'Enter your monthly income (at least RWF 35,800).';
   }
   return { ok: Object.keys(errors).length === 0, errors };
 }
